@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#a5b4fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- Decoración -->
+  <circle cx="1050" cy="120" r="180" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="150" cy="500" r="220" fill="rgba(255,255,255,0.05)"/>
+
+  <!-- Logo -->
+  <g transform="translate(80, 80)">
+    <rect width="80" height="80" rx="18" fill="white"/>
+    <text x="40" y="59" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="50" font-weight="800" fill="#2563eb" text-anchor="middle">€</text>
+  </g>
+  <text x="180" y="135" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="42" font-weight="700" fill="white">Cotee</text>
+
+  <!-- Headline -->
+  <text x="80" y="320" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="78" font-weight="800" fill="white" letter-spacing="-2">Tu próximo cliente,</text>
+  <text x="80" y="410" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="78" font-weight="800" fill="url(#grad)" letter-spacing="-2">en 2 minutos</text>
+
+  <!-- Subtitle -->
+  <text x="80" y="490" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="28" font-weight="400" fill="rgba(255,255,255,0.85)">Presupuestos profesionales con IA para autónomos en España.</text>
+
+  <!-- Pill -->
+  <g transform="translate(80, 540)">
+    <rect width="280" height="50" rx="25" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.3)"/>
+    <text x="140" y="33" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="20" font-weight="600" fill="white" text-anchor="middle">cotee.app · Gratis · Sin tarjeta</text>
+  </g>
+</svg>

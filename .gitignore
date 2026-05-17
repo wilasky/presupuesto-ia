@@ -1,0 +1,16 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# logs
+*.log
+
+# env (por si en el futuro se anade backend)
+.env
+.env.local
+.env.*.local

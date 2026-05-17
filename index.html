@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cotee. Crea presupuestos profesionales con IA en menos de 2 minutos. Diseñado para autónomos y freelancers en España. IVA, IRPF y PDF listo para enviar." />
+  <meta name="keywords" content="cotee, presupuesto autónomo, generador presupuesto online, plantilla presupuesto España, cotizar online, software autónomos" />
+  <meta name="author" content="Cotee" />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <link rel="canonical" href="https://cotee.app/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Cotee — Tu próximo cliente, en 2 minutos" />
+  <meta property="og:description" content="La herramienta que escribe tus presupuestos por ti y los convierte en clientes. Para autónomos y freelancers en España." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cotee.app/" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Cotee" />
+  <meta property="og:image" content="https://cotee.app/og-image.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Cotee — Presupuestos profesionales con IA" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cotee — Tu próximo cliente, en 2 minutos" />
+  <meta name="twitter:description" content="Genera presupuestos profesionales con IA en 2 minutos. Para autónomos en España." />
+  <meta name="twitter:image" content="https://cotee.app/og-image.svg" />
+
+  <title>Cotee — Presupuestos profesionales con IA en 2 minutos</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='68' font-size='62' text-anchor='middle' fill='white' font-family='system-ui' font-weight='800'%3E%E2%82%AC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- JSON-LD: Schema.org SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Cotee",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Generador de presupuestos profesionales con IA para autónomos y freelancers en España.",
+    "url": "https://cotee.app/",
+    "inLanguage": "es-ES",
+    "offers": [
+      {"@type": "Offer", "name": "Gratuito", "price": "0", "priceCurrency": "EUR"},
+      {"@type": "Offer", "name": "Pro", "price": "9.99", "priceCurrency": "EUR"},
+      {"@type": "Offer", "name": "Lifetime", "price": "79", "priceCurrency": "EUR"}
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<!-- Nav -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="/" class="brand">
+      <span class="brand__icon">€</span>
+      <span class="brand__text">Co<strong>tee</strong></span>
+    </a>
+    <nav class="nav__links">
+      <a href="#caracteristicas">Características</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#precios">Precios</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="app.html" class="btn btn--primary btn--sm">Probar gratis →</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__badge">
+      <span class="hero__pulse"></span>
+      Nuevo · Diseñado para autónomos en España
+    </div>
+    <h1 class="hero__title">
+      Tu próximo cliente,<br>
+      <span class="grad">en menos de 2 minutos</span>
+    </h1>
+    <p class="hero__sub">
+      Describe el trabajo en una frase. Cotee genera los conceptos por ti, calcula IVA e IRPF,
+      y entrega un PDF impecable que cierra clientes. Sin Excel. Sin plantillas torpes.
+    </p>
+    <div class="hero__cta">
+      <a href="app.html" class="btn btn--primary btn--lg">Crear mi primer presupuesto gratis</a>
+      <a href="#como-funciona" class="btn btn--ghost btn--lg">Ver cómo funciona</a>
+    </div>
+    <p class="hero__note">Sin tarjeta · 3 presupuestos gratis al mes · Datos en tu navegador</p>
+
+    <!-- Mock screenshot -->
+    <div class="hero__mock">
+      <div class="mock">
+        <div class="mock__bar">
+          <span></span><span></span><span></span>
+          <em>cotee.app/app</em>
+        </div>
+        <div class="mock__body">
+          <div class="mock__panel">
+            <div class="mock__row">
+              <label>Cliente</label>
+              <div class="mock__pill">Carpintería Hermanos López, S.L.</div>
+            </div>
+            <div class="mock__row">
+              <label>Describe el trabajo</label>
+              <div class="mock__pill mock__pill--big">Diseño web corporativo de 6 páginas, formulario de contacto y SEO básico</div>
+            </div>
+            <div class="mock__row">
+              <button class="mock__btn">⚡ Generar con IA</button>
+            </div>
+          </div>
+          <div class="mock__preview">
+            <div class="mock__doc">
+              <div class="mock__doc-title">Presupuesto Nº 2026/0042</div>
+              <div class="mock__line"></div>
+              <div class="mock__line short"></div>
+              <div class="mock__line"></div>
+              <div class="mock__line short"></div>
+              <div class="mock__total">Total: <strong>1.815,00 €</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pain Points -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">El problema</p>
+      <h2>Cada presupuesto que tardas, es un cliente que pierdes.</h2>
+    </div>
+    <div class="grid grid--3">
+      <div class="card card--problem">
+        <div class="card__emoji">🐢</div>
+        <h3>Tardas 30-60 minutos por presupuesto</h3>
+        <p>Abres Word o Excel, copias el de la última vez, ajustas precios, calculas IVA, exportas a PDF... y el cliente ya ha llamado a otro.</p>
+      </div>
+      <div class="card card--problem">
+        <div class="card__emoji">😬</div>
+        <h3>Tus presupuestos parecen amateur</h3>
+        <p>Plantillas genéricas que descargaste hace años. Sin tu logo, sin formato profesional, con errores de cálculo que dañan tu credibilidad.</p>
+      </div>
+      <div class="card card--problem">
+        <div class="card__emoji">📉</div>
+        <h3>No sabes redactar los conceptos</h3>
+        <p>Sabes hacer el trabajo, pero ¿cómo lo describes para que el cliente entienda el valor y diga sí? Esa es la parte difícil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Características -->
+<section id="caracteristicas" class="section">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">La solución</p>
+      <h2>Todo lo que un autónomo necesita.<br>Nada de lo que no.</h2>
+      <p class="section__sub">Diseñado en España para autónomos y freelancers. IVA, IRPF, formato fiscal correcto, y una IA que redacta como un copywriter profesional.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature__icon">⚡</div>
+        <h3>Asistente inteligente por sector</h3>
+        <p>Describe el trabajo en una frase y obtén conceptos profesionales bien estructurados. Plantillas por sector (gratis) o redacción 100% personalizada con IA Claude (Pro).</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon">🇪🇸</div>
+        <h3>Pensado para España</h3>
+        <p>IVA al 21%, 10% o 4%. Retención de IRPF para profesionales. Numeración correlativa según AEAT.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon">🎨</div>
+        <h3>Diseño que cierra clientes</h3>
+        <p>PDF moderno, limpio, con tu logo y colores. La primera impresión la das tú, no una plantilla de hace 10 años.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon">💾</div>
+        <h3>Tus datos, en tu navegador</h3>
+        <p>Sin registro obligatorio. Tus clientes, presupuestos y datos fiscales se guardan localmente. Privacidad total.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon">🔁</div>
+        <h3>Duplica y reutiliza</h3>
+        <p>Cada presupuesto se guarda como base para el siguiente. Cliente recurrente = un click y listo.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon">📥</div>
+        <h3>Exporta a PDF</h3>
+        <p>Un click y tienes un PDF profesional listo para enviar por email o WhatsApp. Sin marcas de agua en cualquier plan.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon">✅</div>
+        <h3>Sin papeleo Verifactu</h3>
+        <p>Cotee genera presupuestos, no facturas. Estás <strong>fuera de la nueva regulación AEAT</strong>: sin certificaciones, sin homologación, sin trámites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cómo funciona -->
+<section id="como-funciona" class="section section--alt">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Cómo funciona</p>
+      <h2>De idea a PDF en 3 pasos</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step__num">1</div>
+        <h3>Configura tu negocio una vez</h3>
+        <p>Logo, NIF, dirección, IBAN. Lo introduces una sola vez y queda guardado para siempre.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">2</div>
+        <h3>Describe el trabajo</h3>
+        <p>"Reforma de baño completo, 6 m². Sanitarios, alicatado, fontanería e instalación eléctrica."</p>
+      </div>
+      <div class="step">
+        <div class="step__num">3</div>
+        <h3>Descarga y envía</h3>
+        <p>La IA redacta los conceptos, calcula totales, y exportas el PDF. Lo envías y firmas el trabajo.</p>
+      </div>
+    </div>
+    <div class="cta-center">
+      <a href="app.html" class="btn btn--primary btn--lg">Probar ahora gratis</a>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Para quién</p>
+      <h2>Si haces presupuestos, esto es para ti</h2>
+    </div>
+    <div class="grid grid--4">
+      <div class="chip">🔧 Reformistas</div>
+      <div class="chip">💻 Diseñadores</div>
+      <div class="chip">📷 Fotógrafos</div>
+      <div class="chip">🛠️ Manitas</div>
+      <div class="chip">🧑‍💼 Consultores</div>
+      <div class="chip">⚖️ Abogados</div>
+      <div class="chip">📊 Asesores</div>
+      <div class="chip">🎨 Creativos</div>
+      <div class="chip">🚚 Mudanzas</div>
+      <div class="chip">🪴 Jardineros</div>
+      <div class="chip">📸 Videógrafos</div>
+      <div class="chip">🏗️ Constructores</div>
+    </div>
+  </div>
+</section>
+
+<!-- Precios -->
+<section id="precios" class="section section--alt">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Precios</p>
+      <h2>Empieza gratis. Crece cuando quieras.</h2>
+      <p class="section__sub">Sin permanencia. Sin letra pequeña. Cancela en un click.</p>
+    </div>
+    <div class="pricing">
+      <div class="plan">
+        <h3 class="plan__name">Gratis</h3>
+        <p class="plan__desc">Perfecto para empezar y probar.</p>
+        <div class="plan__price">0€<span>/mes</span></div>
+        <a href="app.html" class="btn btn--ghost btn--full">Empezar gratis</a>
+        <ul class="plan__features">
+          <li>✓ 3 presupuestos al mes</li>
+          <li>✓ Plantillas profesionales</li>
+          <li>✓ Exportación a PDF</li>
+          <li>✓ Cálculo de IVA e IRPF</li>
+          <li>✓ Datos en tu navegador</li>
+          <li class="muted">✗ Redacción con IA</li>
+          <li class="muted">✗ Logo personalizado en PDF</li>
+        </ul>
+      </div>
+      <div class="plan plan--featured">
+        <div class="plan__badge">MÁS POPULAR</div>
+        <h3 class="plan__name">Pro</h3>
+        <p class="plan__desc">Para autónomos en activo.</p>
+        <div class="plan__price">9,99€<span>/mes</span></div>
+        <a href="app.html?plan=pro" class="btn btn--primary btn--full">Empezar Pro</a>
+        <ul class="plan__features">
+          <li>✓ <strong>Presupuestos ilimitados</strong></li>
+          <li>✓ <strong>Redacción con IA Claude</strong></li>
+          <li>✓ Logo y colores personalizados</li>
+          <li>✓ Plantillas premium</li>
+          <li>✓ Seguimiento de envíos</li>
+          <li>✓ Estadísticas de conversión</li>
+          <li>✓ Soporte prioritario</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="plan__badge plan__badge--alt">PAGO ÚNICO</div>
+        <h3 class="plan__name">Lifetime</h3>
+        <p class="plan__desc">Págalo una vez. Tuyo para siempre.</p>
+        <div class="plan__price">79€<span> una vez</span></div>
+        <a href="app.html?plan=lifetime" class="btn btn--dark btn--full">Comprar Lifetime</a>
+        <ul class="plan__features">
+          <li>✓ Todo lo del plan Pro</li>
+          <li>✓ <strong>Acceso de por vida</strong></li>
+          <li>✓ Todas las actualizaciones futuras</li>
+          <li>✓ Sin cuotas mensuales</li>
+          <li>✓ Soporte VIP por email</li>
+          <li>✓ Te ahorras 40€/año desde el primer año</li>
+        </ul>
+      </div>
+    </div>
+    <p class="pricing__note">Todos los planes incluyen IVA. Pagos seguros gestionados por Lemon Squeezy (factura legal automática).</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="container container--narrow">
+    <div class="section__head">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Resolvemos tus dudas</h2>
+    </div>
+    <div class="faq">
+      <details class="faq__item">
+        <summary>¿Necesito instalar algo?</summary>
+        <p>No. Cotee funciona 100% en tu navegador. Abre la web y empieza a crear presupuestos al instante. No hay nada que descargar ni instalar.</p>
+      </details>
+      <details class="faq__item">
+        <summary>¿Mis presupuestos son válidos legalmente en España?</summary>
+        <p>Sí. Un presupuesto en España no requiere formato oficial (a diferencia de las facturas), pero debe incluir tus datos fiscales, los del cliente, fecha, conceptos y precio. Cotee cumple todos esos requisitos.</p>
+      </details>
+      <details class="faq__item">
+        <summary>¿Cotee tiene que cumplir Verifactu?</summary>
+        <p><strong>No.</strong> Verifactu regula el software que emite <strong>facturas</strong>, no presupuestos. Cotee solo genera presupuestos (documentos pre-contractuales sin valor fiscal), por lo que está completamente fuera de esa regulación. Tú sigues usando tu programa de facturación habitual (Holded, Quipu, FacturaScripts, etc.) para las facturas reales — y ese programa será el que tenga que adaptarse a Verifactu antes de julio 2027.</p>
+      </details>
+      <details class="faq__item">
+        <summary>¿Cómo funciona el "asistente" / la IA?</summary>
+        <p>Hay dos modos, según tu plan:</p>
+        <p><strong>Plan gratuito (asistente inteligente):</strong> tú describes el trabajo en pocas palabras y Cotee detecta el sector (web, reformas, branding, carpintería, fotografía, etc.) y rellena los conceptos con plantillas profesionales escritas a medida para cada sector. No es IA generativa, es un sistema inteligente de plantillas por sector — pero da resultados utilísimos en 2 segundos.</p>
+        <p><strong>Plan Pro (IA Claude real):</strong> con tu propia API key de Anthropic, llamamos directamente a Claude (modelo Haiku 4.5) que escribe los conceptos 100% personalizados a tu descripción exacta, con precios de mercado actualizados y matices del contexto.</p>
+      </details>
+      <details class="faq__item">
+        <summary>¿Puedo cancelar cuando quiera?</summary>
+        <p>Sí. El plan Pro se cancela con un click desde tu panel. Sin permanencia, sin penalización. El plan Lifetime es un pago único, no necesitas cancelar nada.</p>
+      </details>
+      <details class="faq__item">
+        <summary>¿Mis datos están seguros?</summary>
+        <p>En el plan gratuito, todos tus datos se guardan localmente en tu navegador. No los enviamos a ningún servidor. En los planes Pro y Lifetime, los datos se sincronizan con cifrado en servidores europeos (AEPD/RGPD).</p>
+      </details>
+      <details class="faq__item">
+        <summary>¿Hacéis facturas también?</summary>
+        <p>De momento solo presupuestos, que es donde más valor aportamos. La facturación electrónica con Verifactu requiere certificación AEAT, lo cual estamos evaluando para 2026. Si te interesa, déjanos tu email.</p>
+      </details>
+      <details class="faq__item">
+        <summary>¿Qué pasa si no me convence el plan Pro?</summary>
+        <p>Tienes 14 días de garantía de devolución sin preguntas. Cancelas y te devolvemos el importe íntegro. Sin discusiones.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>Tu próximo presupuesto, en 2 minutos.</h2>
+    <p>Deja de perder horas con plantillas torpes. Empieza gratis ahora.</p>
+    <a href="app.html" class="btn btn--primary btn--lg">Crear mi primer presupuesto →</a>
+    <p class="cta__note">Sin tarjeta · 3 presupuestos gratis al mes</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a href="/" class="brand">
+          <span class="brand__icon">€</span>
+          <span class="brand__text">Co<strong>tee</strong></span>
+        </a>
+        <p class="footer__tag">Presupuestos profesionales para autónomos en España.</p>
+      </div>
+      <div>
+        <h4>Producto</h4>
+        <a href="#caracteristicas">Características</a>
+        <a href="#precios">Precios</a>
+        <a href="app.html">App</a>
+      </div>
+      <div>
+        <h4>Empresa</h4>
+        <a href="mailto:hola@cotee.app">Contacto</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="privacidad.html">Política de privacidad</a>
+        <a href="terminos.html">Términos y condiciones</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> Cotee. Hecho con ❤ en España.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const el = document.querySelector(id);
+        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+      }
+    });
+  });
+  // Año actual en footer
+  const y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

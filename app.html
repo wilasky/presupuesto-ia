@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Generador de presupuestos Cotee. Crea, edita y exporta tus presupuestos a PDF." />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="canonical" href="https://cotee.app/app" />
+  <title>Generador · Cotee</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='68' font-size='62' text-anchor='middle' fill='white' font-family='system-ui' font-weight='800'%3E%E2%82%AC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="app-body">
+
+<!-- App Nav -->
+<header class="app-nav">
+  <a href="index.html" class="brand">
+    <span class="brand__icon">€</span>
+    <span class="brand__text">Co<strong>tee</strong></span>
+  </a>
+  <div class="app-nav__actions">
+    <span class="usage" id="usage">3 / 3 gratis este mes</span>
+    <button class="btn btn--ghost btn--sm" id="btnClosing" title="Generar mensaje de envío con IA">✉️ Mensaje IA <span class="badge-pro">PRO</span></button>
+    <button class="btn btn--ghost btn--sm" id="btnSettings">⚙ Mi negocio</button>
+    <button class="btn btn--ghost btn--sm" id="btnSaved">📁 Mis presupuestos</button>
+    <a href="index.html#precios" class="btn btn--primary btn--sm">⬆ Hacerse Pro</a>
+  </div>
+</header>
+
+<!-- App layout: form + preview -->
+<main class="app-main">
+
+  <!-- LEFT: form -->
+  <section class="form-pane">
+    <div class="form-pane__inner">
+
+      <!-- AI Quick Generate -->
+      <div class="ai-box">
+        <label class="ai-box__label">
+          <span class="ai-box__star">✨</span>
+          Describe el trabajo y genera los conceptos
+        </label>
+        <textarea id="aiPrompt" rows="3" class="ai-box__input"
+          placeholder="Ej: Diseño web corporativo de 6 páginas con SEO básico, formulario de contacto y conexión a redes sociales. Cliente: pyme del sector legal."></textarea>
+        <div class="ai-box__actions">
+          <button class="btn btn--primary btn--sm" id="btnGenerateAI">⚡ Generar conceptos</button>
+          <span class="ai-box__hint">Gratuito: plantillas profesionales por sector (14 sectores). Pro con API key: IA Claude real.</span>
+        </div>
+      </div>
+
+      <!-- Cliente -->
+      <fieldset class="card-form">
+        <legend>👤 Datos del cliente</legend>
+        <div class="row">
+          <div class="field">
+            <label>Nombre / Razón social *</label>
+            <input type="text" id="clienteNombre" placeholder="Carpintería Hermanos López, S.L." />
+          </div>
+          <div class="field field--small">
+            <label>NIF / CIF</label>
+            <input type="text" id="clienteNif" placeholder="B12345678" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Dirección</label>
+            <input type="text" id="clienteDireccion" placeholder="C/ Mayor 12, 28001 Madrid" />
+          </div>
+          <div class="field field--small">
+            <label>Email</label>
+            <input type="email" id="clienteEmail" placeholder="cliente@email.com" />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Conceptos -->
+      <fieldset class="card-form">
+        <legend>📋 Conceptos del presupuesto</legend>
+        <div id="conceptos" class="conceptos"></div>
+        <button type="button" class="btn btn--ghost btn--sm" id="btnAddConcepto">+ Añadir concepto</button>
+      </fieldset>
+
+      <!-- Configuración fiscal -->
+      <fieldset class="card-form">
+        <legend>🧮 Impuestos y descuentos</legend>
+        <div class="row">
+          <div class="field field--small">
+            <label>IVA</label>
+            <select id="iva">
+              <option value="21">21% (general)</option>
+              <option value="10">10% (reducido)</option>
+              <option value="4">4% (superreducido)</option>
+              <option value="0">0% (exento)</option>
+            </select>
+          </div>
+          <div class="field field--small">
+            <label>IRPF (profesional)</label>
+            <select id="irpf">
+              <option value="0">Sin retención</option>
+              <option value="7">7% (nuevo autónomo)</option>
+              <option value="15">15% (general)</option>
+              <option value="19">19% (alquileres)</option>
+            </select>
+          </div>
+          <div class="field field--small">
+            <label>Descuento global (%)</label>
+            <input type="number" id="descuento" min="0" max="100" step="0.1" value="0" />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Otros datos -->
+      <fieldset class="card-form">
+        <legend>📅 Datos del presupuesto</legend>
+        <div class="row">
+          <div class="field field--small">
+            <label>Número</label>
+            <input type="text" id="numero" />
+          </div>
+          <div class="field field--small">
+            <label>Fecha</label>
+            <input type="date" id="fecha" />
+          </div>
+          <div class="field field--small">
+            <label>Validez (días)</label>
+            <input type="number" id="validez" value="30" min="1" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Notas / condiciones</label>
+          <textarea id="notas" rows="3" placeholder="50% al inicio, 50% a la entrega. Pago por transferencia. El precio incluye revisiones menores."></textarea>
+        </div>
+      </fieldset>
+
+      <div class="form-pane__actions">
+        <button class="btn btn--ghost" id="btnSave">💾 Guardar borrador</button>
+        <button class="btn btn--primary" id="btnExport">⬇ Descargar PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: live preview -->
+  <section class="preview-pane">
+    <div class="preview-pane__head">
+      <h2>Vista previa</h2>
+      <div class="template-switch">
+        <button class="template-btn is-active" data-template-btn="clasico" title="Clásico">Clásico</button>
+        <button class="template-btn is-locked" data-template-btn="moderno" title="Moderno (Pro)">Moderno <span class="badge-pro">PRO</span></button>
+        <button class="template-btn is-locked" data-template-btn="minimal" title="Minimal (Pro)">Minimal <span class="badge-pro">PRO</span></button>
+      </div>
+    </div>
+    <div id="preview" class="preview-doc template-clasico">
+      <!-- generated dynamically -->
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL: Mi negocio -->
+<div class="modal" id="modalSettings" hidden>
+  <div class="modal__inner modal__inner--wide">
+    <div class="modal__head">
+      <h3>⚙ Mi negocio</h3>
+      <button class="modal__close" data-close-modal>×</button>
+    </div>
+    <div class="modal__body">
+
+      <!-- Estado del plan + activación -->
+      <div class="settings-section">
+        <h4>Tu plan</h4>
+        <div id="planStatus" class="plan-status"><strong>Plan gratuito</strong> · 3 presupuestos/mes</div>
+        <div class="row">
+          <div class="field">
+            <label>¿Tienes un código de activación?</label>
+            <input type="text" id="activationCode" placeholder="COTEE-LIFE-XXXXXXXX o COTEE-PRO-XXXXXXXX" autocomplete="off" />
+          </div>
+          <div class="field field--small" style="align-self: flex-end;">
+            <button class="btn btn--primary" id="btnActivateCode">Activar</button>
+          </div>
+        </div>
+        <p class="muted small">¿Aún no tienes código? <a href="index.html#precios">Compra Pro o Lifetime aquí</a> y te enviaremos el código por email.</p>
+        <div id="customerPortalWrap" style="display:none; margin-top:12px; padding:12px; background:var(--bg-alt); border-radius:8px;">
+          <p class="small" style="margin:0 0 8px;"><strong>Gestionar mi cuenta</strong></p>
+          <p class="muted small" style="margin:0 0 10px;">Cambia tu método de pago, descarga facturas o cancela tu suscripción desde el portal de Lemon Squeezy.</p>
+          <a href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">🔗 Portal del cliente</a>
+        </div>
+        <button class="btn btn--ghost btn--sm" id="btnDeactivatePlan" style="display:none; margin-top:8px;">Volver al plan gratuito</button>
+      </div>
+
+      <!-- API Key Anthropic (BYOK) -->
+      <div class="settings-section">
+        <h4>IA real con Claude <span class="badge-pro">PRO</span></h4>
+        <div class="field">
+          <label>Tu Anthropic API Key (opcional)</label>
+          <input type="password" id="empApiKey" placeholder="sk-ant-api03-..." autocomplete="off" />
+        </div>
+        <p class="muted small">
+          Pega tu API key de <a href="https://console.anthropic.com/" target="_blank" rel="noopener">console.anthropic.com</a> para activar IA real (Claude Haiku).
+          Tu key se guarda <strong>solo en tu navegador</strong>, nunca en nuestros servidores. Coste estimado: ~0,005€ por presupuesto generado.
+        </p>
+      </div>
+
+      <!-- Datos del negocio -->
+      <div class="settings-section">
+        <h4>Datos del negocio</h4>
+        <div class="row">
+          <div class="field">
+            <label>Nombre comercial / Tu nombre *</label>
+            <input type="text" id="empNombre" placeholder="Tu nombre o razón social" />
+          </div>
+          <div class="field field--small">
+            <label>NIF</label>
+            <input type="text" id="empNif" placeholder="12345678X" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Dirección fiscal</label>
+          <input type="text" id="empDireccion" placeholder="C/ Falsa 123, 28001 Madrid" />
+        </div>
+        <div class="row">
+          <div class="field field--small">
+            <label>Email</label>
+            <input type="email" id="empEmail" placeholder="hola@minegocio.es" />
+          </div>
+          <div class="field field--small">
+            <label>Teléfono</label>
+            <input type="text" id="empTelefono" placeholder="+34 600 000 000" />
+          </div>
+          <div class="field field--small">
+            <label>Web</label>
+            <input type="text" id="empWeb" placeholder="minegocio.es" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>IBAN (para que el cliente te pague)</label>
+            <input type="text" id="empIban" placeholder="ES00 0000 0000 0000 0000 0000" />
+          </div>
+          <div class="field field--small">
+            <label>Color de marca <span class="badge-pro">PRO</span></label>
+            <input type="color" id="empColor" value="#2563eb" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Logo (URL) <span class="badge-pro">PRO</span></label>
+          <input type="text" id="empLogo" placeholder="https://... (solo se aplica al PDF si eres Pro)" />
+        </div>
+      </div>
+
+      <!-- Backup / Restaurar -->
+      <div class="settings-section">
+        <h4>Backup de tus datos</h4>
+        <p class="muted small" style="margin-bottom:10px;">
+          Tus presupuestos viven en este navegador. Exporta un backup para usarlos en otro dispositivo o si vas a borrar el historial del navegador.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn--ghost btn--sm" id="btnExportData" type="button">⬇ Descargar backup</button>
+          <label class="btn btn--ghost btn--sm" for="inputImportData" style="cursor:pointer; margin:0;">⬆ Restaurar backup</label>
+          <input type="file" id="inputImportData" accept="application/json" style="display:none;" />
+        </div>
+        <p class="muted small" style="margin-top:8px;">
+          ⚠️ El backup NO incluye tu API key de Anthropic (por seguridad). La tienes que volver a pegar tras restaurar.
+        </p>
+      </div>
+
+      <p class="muted small">🔒 Tus datos se guardan localmente en este navegador. Privacidad total.</p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--ghost" data-close-modal>Cancelar</button>
+      <button class="btn btn--primary" id="btnSaveSettings">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Mensaje de cierre IA (KILLER FEATURE PRO) -->
+<div class="modal" id="modalClosing" hidden>
+  <div class="modal__inner">
+    <div class="modal__head">
+      <h3>✉️ Mensaje de cierre con IA</h3>
+      <button class="modal__close" data-close-modal>×</button>
+    </div>
+    <div class="modal__body">
+      <p class="muted small">Claude redactará un mensaje personalizado para enviar el presupuesto a tu cliente. Elige el canal:</p>
+      <div class="channel-tabs">
+        <button class="channel-tab is-active" data-channel-btn="email">📧 Email</button>
+        <button class="channel-tab" data-channel-btn="whatsapp">💬 WhatsApp</button>
+        <button class="channel-tab" data-channel-btn="formal">🏢 Formal B2B</button>
+      </div>
+      <textarea id="closingOutput" rows="10" class="ai-box__input" style="margin-top:12px;" placeholder="Pulsa un canal arriba para que Claude escriba el mensaje por ti."></textarea>
+      <p class="muted small">El mensaje se genera con tu API key de Anthropic (~0,002€ por mensaje, lo paga tu key).</p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--ghost" id="btnCopyClosing">📋 Copiar</button>
+      <button class="btn btn--ghost" id="btnSendWA">💬 Abrir WhatsApp</button>
+      <button class="btn btn--primary" id="btnSendEmail">📧 Abrir email</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Saved -->
+<div class="modal" id="modalSaved" hidden>
+  <div class="modal__inner">
+    <div class="modal__head">
+      <h3>📁 Mis presupuestos guardados</h3>
+      <button class="modal__close" data-close-modal>×</button>
+    </div>
+    <div class="modal__body">
+      <div id="savedList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

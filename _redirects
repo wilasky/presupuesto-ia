@@ -1,0 +1,6 @@
+# URL bonita: /app → /app.html
+/app   /app.html   200
+
+# Old paths legales (opcional, por si alguien tiene un link viejo)
+/privacy   /privacidad.html   301
+/terms     /terminos.html     301
